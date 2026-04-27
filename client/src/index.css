@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans bg-slate-50 dark:bg-dark-200 text-slate-800 dark:text-slate-100 transition-colors duration-300;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply bg-white dark:bg-dark-100 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold px-6 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+  .btn-success {
+    @apply bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+  .card {
+    @apply bg-white dark:bg-dark-100 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 p-6 transition-all duration-300;
+  }
+  .card-hover {
+    @apply card hover:shadow-xl hover:-translate-y-1 cursor-pointer;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-dark-100 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 placeholder:text-slate-400;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-success { @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300; }
+  .badge-danger  { @apply badge bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300; }
+  .badge-warning { @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300; }
+  .badge-info    { @apply badge bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300; }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-200 font-medium;
+  }
+  .sidebar-link.active {
+    @apply bg-primary-600 text-white dark:bg-primary-600 dark:text-white shadow-md;
+  }
+  .glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+  .section-title {
+    @apply text-3xl font-bold text-slate-800 dark:text-white;
+  }
+  .section-subtitle {
+    @apply text-slate-500 dark:text-slate-400 mt-2;
+  }
+  .stat-card {
+    @apply card flex items-center gap-4 p-5;
+  }
+}
+
+/* Leaflet Map Styles */
+.leaflet-container {
+  border-radius: 1rem;
+  z-index: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-slate-100 dark:bg-dark-100; }
+::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-600 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-primary-400; }
+
+/* Animations */
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+.animate-fade-in  { animation: fadeIn 0.5s ease-in-out; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Vehicle marker pulse */
+.vehicle-marker {
+  animation: markerPulse 2s infinite;
+}
+@keyframes markerPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+
+/* Seat grid */
+.seat { @apply w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold cursor-pointer transition-all duration-200 border-2; }
+.seat-available { @apply seat bg-emerald-100 border-emerald-400 text-emerald-700 hover:bg-emerald-200 hover:scale-105; }
+.seat-booked    { @apply seat bg-red-100 border-red-400 text-red-700 cursor-not-allowed; }
+.seat-selected  { @apply seat bg-blue-500 border-blue-600 text-white scale-105 shadow-md; }
+.seat-driver    { @apply seat bg-slate-200 border-slate-400 text-slate-500 cursor-not-allowed; }
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 40%, #2563eb 70%, #3b82f6 100%);
+}
+.hero-overlay {
+  background: linear-gradient(to bottom, rgba(30,58,138,0.85) 0%, rgba(37,99,235,0.7) 100%);
+}
